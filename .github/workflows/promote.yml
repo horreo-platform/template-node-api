@@ -1,0 +1,14 @@
+name: Promote
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  promote:
+    # @main instead of a SHA on purpose: a pipeline fix must reach every service.
+    uses: horreo-platform/platform/.github/workflows/service-promote.yml@phase-2-service-path # zizmor: ignore[unpinned-uses]
+    permissions:
+      contents: write # Push the promotion branch
+      pull-requests: write # Open the promotion PR

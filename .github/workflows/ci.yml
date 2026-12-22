@@ -1,0 +1,17 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Nothing by default: the job asks for what it needs.
+permissions: {}
+
+jobs:
+  ci:
+    # @main instead of a SHA on purpose: a pipeline fix must reach every service.
+    uses: horreo-platform/platform/.github/workflows/service-ci.yml@phase-2-service-path # zizmor: ignore[unpinned-uses]
+    permissions:
+      contents: write # Update the dev version in the deploy branch
+      packages: write # Publish the image
